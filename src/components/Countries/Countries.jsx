@@ -1,14 +1,21 @@
 import React from 'react';
 import { use } from 'react';
+import Country from './Country/Country';
+import './Countries.css'
 
-const Countries = ({CountriesPromise}) => {
-    const countries = use(CountriesPromise);
-    console.log(countries)
+const Countries = ({countriesPromise}) => {
+    const countries = use(countriesPromise);
+    // console.log(countries)
 
-    console.log(countries);
+
     return (
         <div>
-            <h1>Traveling countries</h1>
+            <h1>Traveling countries: {countries.length}</h1>
+            <div className='Country-style'>
+                {
+                countries.map(country => <Country key={country.ccn3} country={country} keys></Country>)
+            }
+            </div>
         </div>
     );
 };
